@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMS | Herramienta de Movilidad Sostenible</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== HEADER : LINEA DE RUTA ===== -->
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-mark">HMS</span>
+        <span class="brand-tag">Herramienta de Movilidad Sostenible</span>
+      </div>
+      <div class="meta">UNAD · Ingeniería de Sistemas · 2026</div>
+    </div>
+
+    <!-- linea de ruta decorativa, se resalta segun el modo elegido -->
+    <div class="route-line" id="routeLine" aria-hidden="true">
+      <svg viewBox="0 0 640 60" preserveAspectRatio="none">
+        <line x1="40" y1="30" x2="600" y2="30" class="route-track"/>
+      </svg>
+      <div class="stop" data-mode="car">
+        <span class="stop-dot"></span><span class="stop-label">AUTO</span>
+      </div>
+      <div class="stop" data-mode="bus">
+        <span class="stop-dot"></span><span class="stop-label">BUS</span>
+      </div>
+      <div class="stop" data-mode="bike">
+        <span class="stop-dot"></span><span class="stop-label">BICI</span>
+      </div>
+      <div class="stop" data-mode="walk">
+        <span class="stop-dot"></span><span class="stop-label">A PIE</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== FORM : TARJETA DE PASAJE ===== -->
+    <form id="mobilityForm">
+      <div class="ticket">
+        <div class="ticket-notch left"></div>
+        <div class="ticket-notch right"></div>
+
+        <div class="ticket-field">
+          <label><i class="fas fa-road"></i> Distancia del trayecto</label>
+          <div class="distance-control">
+            <input type="range" id="distanceRange" min="1" max="100" value="10" aria-hidden="true" tabindex="-1">
+            <div class="distance-readout">
+              <input type="number" id="distance" min="1" max="100" value="10" required>
+              <span class="unit">km</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-divider">
+          <span></span><i class="fas fa-circle-notch"></i><span></span>
+        </div>
+
+        <div class="ticket-field">
+          <label><i class="fas fa-route"></i> Medio de transporte</label>
+          <select id="transport" required class="visually-hidden-select">
+            <option value="car">Auto particular</option>
+            <option value="bus">Bus / TransMilenio</option>
+            <option value="bike">Bicicleta</option>
+            <option value="walk">Caminar</option>
+          </select>
+          <div class="mode-select" role="group" aria-label="Medio de transporte">
+            <button type="button" class="mode-btn active" data-mode="car">
+              <i class="fas fa-car-side"></i><span>Auto</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="bus">
+              <i class="fas fa-bus"></i><span>Bus</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="bike">
+              <i class="fas fa-person-biking"></i><span>Bicicleta</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="walk">
+              <i class="fas fa-person-walking"></i><span>Caminar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ticket-field">
+          <label><i class="fas fa-clock"></i> Hora del día</label>
+          <select id="timeOfDay" required class="visually-hidden-select">
+            <option value="off-peak">Fuera de pico</option>
+            <option value="peak">Hora pico</option>
+          </select>
+          <div class="time-toggle" role="group" aria-label="Hora del día">
+            <button type="button" class="time-btn active" data-time="off-peak">Fuera de pico</button>
+            <button type="button" class="time-btn" data-time="peak">Hora pico</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="calc-btn">
+        <i class="fas fa-calculator"></i> Calcular impacto ambiental
+      </button>
+    </form>
+
+    <!-- ===== RESULTADOS : TABLERO DE SALIDAS ===== -->
+    <div class="results" id="results">
+
+      <div class="card board-card">
+        <h2><i class="fas fa-clipboard-list"></i> Comparación de tu viaje</h2>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Aspecto</th>
+              <th>Tu opción</th>
+              <th>Mejor alternativa</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="impactChart"></canvas>
+      </div>
+
+      <div class="recommendation" id="recommendation">
+        <i class="fas fa-leaf"></i>
+        <strong id="recText"></strong>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Julián Sarmiento Cubillos - Ingrid Johana Angulo Fajardo · Proyecto de Grado UNAD · Movilidad Sostenible Bogotá - Cund.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
